@@ -47,6 +47,109 @@
       width: 100%;
     }
 
+    /* Hero Commercial Download Bar */
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      margin: 28px auto 14px;
+      max-width: 620px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      min-width: 248px;
+    }
+
+    .dl-btn-win {
+      background: linear-gradient(135deg, #ff5526 0%, #ff7a33 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 28px rgba(255, 85, 38, 0.30);
+    }
+
+    .dl-btn-win:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 85, 38, 0.42);
+      filter: brightness(1.05);
+    }
+
+    .dl-btn-mac {
+      background: rgba(28, 33, 46, 0.72);
+      color: #cbd5e1;
+      border: 1px dashed rgba(255, 255, 255, 0.20);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .dl-btn-icon {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dl-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .dl-btn-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dl-btn-sub {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .dl-soon-badge {
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #94a3b8;
+      letter-spacing: 0.03em;
+    }
+
+    .download-meta-line {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .download-meta-line a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+
+    .download-meta-line a:hover {
+      text-decoration: underline;
+    }
+
     /* Header */
     header {
       padding: 20px 0;
@@ -562,6 +665,7 @@
         <span class="brand-title">reidio</span>
       </a>
       <div class="nav-links">
+        <a href="#download" data-i18n="nav_download">下载客户端</a>
         <a href="#presets" data-i18n="nav_presets">预制电台</a>
         <a href="#guide" data-i18n="nav_guide">使用教程</a>
         
@@ -587,6 +691,42 @@
       </div>
       <h1 data-i18n="hero_title">全球声音，一触即达</h1>
       <p data-i18n="hero_desc">reidio 拥有无干扰极简播放条设计，内置本地 Whisper AI 实时语音转录与字幕。在这里下载各国家与语种的精选电台预设包，轻松导入即可开始收听。</p>
+
+      <!-- Commercial Client Download Actions (Windows Live + macOS Reserved Slot) -->
+      <div class="download-actions" id="download">
+        <a href="https://github.com/reidio-app/reidio-app.github.io/releases/download/v1.1.0/reidio-Setup-1.1.0.exe" class="dl-btn dl-btn-win" id="winDownloadBtn">
+          <span class="dl-btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M3 5.55L10.35 4.54V11.6H3V5.55ZM11.35 4.4L21 3V11.6H11.35V4.4ZM3 12.55H10.35V19.6L3 18.58V12.55ZM11.35 12.55H21V21L11.35 19.72V12.55Z"/>
+            </svg>
+          </span>
+          <span class="dl-btn-text">
+            <span class="dl-btn-title" data-i18n="dl_win_title">下载 Windows 版</span>
+            <span class="dl-btn-sub" data-i18n="dl_win_sub">v1.1.0 · Windows 10/11 (x64 安装包)</span>
+          </span>
+        </a>
+
+        <div class="dl-btn dl-btn-mac" id="macDownloadSlot" aria-disabled="true" title="macOS 版本即将发布">
+          <span class="dl-btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+            </svg>
+          </span>
+          <span class="dl-btn-text">
+            <span class="dl-btn-title">
+              <span data-i18n="dl_mac_title">macOS 版</span>
+              <span class="dl-soon-badge" data-i18n="dl_mac_soon">即将发布</span>
+            </span>
+            <span class="dl-btn-sub" data-i18n="dl_mac_sub">Apple Silicon &amp; Intel · 预留位置</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="download-meta-line">
+        <span data-i18n="dl_meta_note">免费使用 · 内置离线 Whisper AI 模型，无需配置即可开启实时字幕</span>
+        <span>·</span>
+        <a href="https://github.com/reidio-app/reidio-app.github.io/releases" target="_blank" data-i18n="dl_all_releases">查看全部版本</a>
+      </div>
       
       <div class="features-row">
         <div class="feature-pill" data-i18n="feat_pill1">📻 极简桌面悬浮/Dock条</div>
@@ -832,6 +972,14 @@
         hero_badge: "✨ 极简高颜值桌面广播电台播放器",
         hero_title: "全球声音，一触即达",
         hero_desc: "reidio 拥有无干扰极简播放条设计，内置本地 Whisper AI 实时语音转录与字幕。在这里下载各国家与语种的精选电台预设包，轻松导入即可开始收听。",
+        nav_download: "下载客户端",
+        dl_win_title: "下载 Windows 版",
+        dl_win_sub: "v1.1.0 · Windows 10/11 (x64 安装包)",
+        dl_mac_title: "macOS 版",
+        dl_mac_soon: "即将发布",
+        dl_mac_sub: "Apple Silicon & Intel · 敬请期待",
+        dl_meta_note: "免费使用 · 内置离线 Whisper AI 模型，无需配置即可开启实时字幕",
+        dl_all_releases: "查看全部版本",
         feat_pill1: "📻 极简桌面悬浮/Dock条",
         feat_pill2: "🤖 Whisper 本地 AI 实时字幕",
         feat_pill3: "🌍 数万全球高清流媒体电台",
@@ -884,6 +1032,14 @@
       'en': {
         page_title: "reidio - Minimalist Desktop Radio & Preset Packs",
         page_desc: "reidio is a minimalist, elegant desktop radio player with built-in AI live transcription. Free curated country & language station presets.",
+        nav_download: "Download",
+        dl_win_title: "Download for Windows",
+        dl_win_sub: "v1.1.0 · Windows 10/11 (x64 Installer)",
+        dl_mac_title: "macOS",
+        dl_mac_soon: "Coming Soon",
+        dl_mac_sub: "Apple Silicon & Intel · Reserved",
+        dl_meta_note: "Free to use · Bundled offline Whisper AI models for instant live subtitles",
+        dl_all_releases: "All Releases",
         nav_presets: "Presets",
         nav_guide: "Tutorial",
         hero_badge: "✨ Minimalist & Elegant Desktop Radio Player",
@@ -941,6 +1097,14 @@
       'ja': {
         page_title: "reidio - ミニマルなデスクトップラジオ＆プリセット",
         page_desc: "reidioはミニマルで美しいデスクトップラジオプレーヤーです。AIリアルタイム字幕付き。厳選された国別・言語別のプリセットを無料ダウンロードできます。",
+        nav_download: "ダウンロード",
+        dl_win_title: "Windows版をダウンロード",
+        dl_win_sub: "v1.1.0 · Windows 10/11 (x64 インストーラー)",
+        dl_mac_title: "macOS版",
+        dl_mac_soon: "近日公開",
+        dl_mac_sub: "Apple Silicon & Intel · 準備中",
+        dl_meta_note: "無料 · オフラインWhisper AIモデル内蔵、すぐにリアルタイム字幕が使えます",
+        dl_all_releases: "すべてのリリースを見る",
         nav_presets: "プリセット",
         nav_guide: "使い方",
         hero_badge: "✨ ミニマルで美しいデスクトップラジオ",
