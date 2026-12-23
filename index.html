@@ -328,6 +328,1022 @@
       100% { transform: scale(0.9); opacity: 0.7; }
     }
 
+    /* UI Showcase Section (3 Dark Themes) */
+    .showcase-section {
+      padding: 12px 0 72px;
+    }
+
+    .showcase-stage-wrap {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    /* Interactive reidio Desktop Window Replica */
+    .reidio-window {
+      --rw-bg-base: #0c0d10;
+      --rw-bg-titlebar: #111216;
+      --rw-bg-sidebar: #121419;
+      --rw-bg-surface: #171a21;
+      --rw-bg-elevated: #1e222b;
+      --rw-border: rgba(255, 255, 255, 0.08);
+      --rw-border-subtle: rgba(255, 255, 255, 0.045);
+      --rw-border-strong: rgba(255, 255, 255, 0.14);
+      --rw-text-primary: #f3f4f6;
+      --rw-text-secondary: #9ca3af;
+      --rw-text-muted: #6b7280;
+
+      /* Default Skin: Vermilion Dark */
+      --rw-accent: #ff5526;
+      --rw-accent-hover: #ff6b42;
+      --rw-accent-soft: rgba(255, 85, 38, 0.13);
+      --rw-accent-border: rgba(255, 85, 38, 0.34);
+      --rw-accent-glow: rgba(255, 85, 38, 0.24);
+      --rw-accent-gradient: linear-gradient(135deg, #ff5526 0%, #ff7a33 100%);
+      --rw-bg-active: rgba(255, 85, 38, 0.12);
+
+      background: var(--rw-bg-base);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 60px -12px var(--rw-accent-glow);
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--rw-text-primary);
+      user-select: none;
+    }
+
+    .reidio-window[data-skin="vermilion"] {
+      --rw-accent: #ff5526;
+      --rw-accent-hover: #ff6b42;
+      --rw-accent-soft: rgba(255, 85, 38, 0.13);
+      --rw-accent-border: rgba(255, 85, 38, 0.34);
+      --rw-accent-glow: rgba(255, 85, 38, 0.28);
+      --rw-accent-gradient: linear-gradient(135deg, #ff5526 0%, #ff7a33 100%);
+      --rw-bg-active: rgba(255, 85, 38, 0.12);
+    }
+
+    .reidio-window[data-skin="emerald"] {
+      --rw-accent: #10b981;
+      --rw-accent-hover: #34d399;
+      --rw-accent-soft: rgba(16, 185, 129, 0.13);
+      --rw-accent-border: rgba(16, 185, 129, 0.34);
+      --rw-accent-glow: rgba(16, 185, 129, 0.25);
+      --rw-accent-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      --rw-bg-active: rgba(16, 185, 129, 0.12);
+    }
+
+    .reidio-window[data-skin="sapphire"] {
+      --rw-accent: #3b82f6;
+      --rw-accent-hover: #60a5fa;
+      --rw-accent-soft: rgba(59, 130, 246, 0.13);
+      --rw-accent-border: rgba(59, 130, 246, 0.35);
+      --rw-accent-glow: rgba(59, 130, 246, 0.28);
+      --rw-accent-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      --rw-bg-active: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Titlebar */
+    .rw-titlebar {
+      height: 38px;
+      background: var(--rw-bg-titlebar);
+      border-bottom: 1px solid var(--rw-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 14px;
+      gap: 12px;
+    }
+
+    .rw-tb-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rw-tb-logo {
+      color: var(--rw-accent);
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s ease;
+    }
+
+    .rw-tb-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .rw-tb-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--rw-bg-active);
+      color: var(--rw-accent);
+      border: 1px solid var(--rw-border-subtle);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .rw-tb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--rw-border-subtle);
+      font-size: 11px;
+      color: var(--rw-text-secondary);
+    }
+
+    .rw-tb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rw-accent);
+      box-shadow: 0 0 8px var(--rw-accent);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .rw-tb-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--rw-text-muted);
+    }
+
+    .rw-tb-skin-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--rw-border-subtle);
+      margin-right: 4px;
+    }
+
+    .rw-skin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .rw-skin-dot:hover {
+      transform: scale(1.18);
+    }
+
+    .rw-skin-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+    }
+
+    .rw-skin-dot.vermilion { background: linear-gradient(135deg, #ff5526, #ff7a33); }
+    .rw-skin-dot.emerald { background: linear-gradient(135deg, #059669, #10b981); }
+    .rw-skin-dot.sapphire { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+
+    .rw-win-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 6px;
+      border-left: 1px solid var(--rw-border);
+      opacity: 0.7;
+    }
+
+    /* Main Workspace Body */
+    .rw-body {
+      display: grid;
+      grid-template-columns: 268px 1fr;
+      min-height: 430px;
+    }
+
+    /* Left Sidebar */
+    .rw-sidebar {
+      background: var(--rw-bg-sidebar);
+      border-right: 1px solid var(--rw-border);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      gap: 10px;
+    }
+
+    .rw-sb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .rw-sb-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rw-sb-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rw-text-primary);
+    }
+
+    .rw-sb-count {
+      font-size: 10px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--rw-bg-elevated);
+      color: var(--rw-text-secondary);
+    }
+
+    .rw-sb-discover {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      color: var(--rw-text-secondary);
+    }
+
+    .rw-sb-search {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      color: var(--rw-text-muted);
+      font-size: 11.5px;
+    }
+
+    .rw-sb-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .rw-chip {
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      color: var(--rw-text-secondary);
+      white-space: nowrap;
+    }
+
+    .rw-chip.active {
+      background: var(--rw-accent-soft);
+      border-color: var(--rw-accent-border);
+      color: var(--rw-accent);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .rw-station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .rw-station-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      background: transparent;
+      width: 100%;
+      color: inherit;
+    }
+
+    .rw-station-item:hover {
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .rw-station-item.active {
+      background: var(--rw-bg-active);
+      border-color: var(--rw-accent-border);
+    }
+
+    .rw-st-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rw-st-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--rw-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rw-station-item.active .rw-st-name {
+      color: #ffffff;
+    }
+
+    .rw-st-sub {
+      font-size: 10.5px;
+      color: var(--rw-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .rw-st-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .rw-st-tag {
+      font-size: 9.5px;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: var(--rw-bg-elevated);
+      color: var(--rw-text-muted);
+    }
+
+    .rw-station-item.active .rw-st-tag {
+      background: var(--rw-accent-soft);
+      color: var(--rw-accent);
+    }
+
+    .rw-st-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .rw-station-item.active .rw-st-dot {
+      background: var(--rw-accent);
+      box-shadow: 0 0 8px var(--rw-accent);
+    }
+
+    /* Right Studio Main Stage + Transcript Drawer */
+    .rw-main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: var(--rw-bg-base);
+    }
+
+    .rw-ambient-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 240px;
+      background: radial-gradient(ellipse 65% 60% at 50% 6%, var(--rw-accent-glow), transparent 72%);
+      opacity: 0.85;
+      pointer-events: none;
+      transition: background 0.45s ease;
+    }
+
+    .rw-stage {
+      position: relative;
+      z-index: 1;
+      padding: 22px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rw-stage-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .rw-stage-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .rw-artwork {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border-strong);
+      color: var(--rw-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: color 0.3s ease;
+    }
+
+    .rw-stage-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .rw-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--rw-accent-soft);
+      border: 1px solid var(--rw-accent-border);
+      color: var(--rw-accent);
+      font-size: 10.5px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .rw-meta-pill {
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      color: var(--rw-text-secondary);
+    }
+
+    .rw-meta-pill.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: var(--rw-text-muted);
+    }
+
+    .rw-station-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--rw-text-primary);
+    }
+
+    .rw-station-desc {
+      font-size: 12px;
+      color: var(--rw-text-secondary);
+      margin-top: 2px;
+    }
+
+    .rw-timer-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .rw-timer-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--rw-text-muted);
+    }
+
+    .rw-timer-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--rw-text-primary);
+    }
+
+    /* 32-Bar Spectrum Visualizer */
+    .rw-spectrum-card {
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .rw-wave {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .rw-bar {
+      flex: 1;
+      max-width: 8px;
+      border-radius: 99px;
+      background: var(--rw-accent-gradient);
+      height: var(--h, 24%);
+      transform-origin: center;
+      animation: rw-eq 1.35s ease-in-out infinite alternate;
+      animation-delay: var(--d, 0s);
+      transition: background 0.35s ease;
+    }
+
+    .reidio-window.is-paused .rw-bar {
+      animation-play-state: paused;
+      height: 12% !important;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    @keyframes rw-eq {
+      0% { transform: scaleY(0.35); opacity: 0.72; }
+      50% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(0.48); opacity: 0.85; }
+    }
+
+    /* Transport Row */
+    .rw-transport {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rw-transport-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .rw-play-btn {
+      height: 40px;
+      min-width: 124px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--rw-accent-gradient);
+      color: #ffffff;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px var(--rw-accent-glow);
+      transition: transform 0.16s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .rw-play-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .rw-edit-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      color: var(--rw-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rw-volume-pill {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--rw-text-secondary);
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .rw-vol-track {
+      width: 84px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .rw-vol-fill {
+      width: 78%;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--rw-accent);
+      transition: background 0.3s ease;
+    }
+
+    /* Bottom AI Live Transcript Drawer */
+    .rw-transcript {
+      background: var(--rw-bg-sidebar);
+      border-top: 1px solid var(--rw-border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .rw-transcript-header {
+      height: 34px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--rw-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rw-tr-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--rw-text-primary);
+    }
+
+    .rw-tr-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rw-tr-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: var(--rw-accent-soft);
+      color: var(--rw-accent);
+      border: 1px solid var(--rw-accent-border);
+      transition: all 0.3s ease;
+    }
+
+    .rw-tr-chip {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--rw-bg-surface);
+      border: 1px solid var(--rw-border);
+      color: var(--rw-text-secondary);
+    }
+
+    .rw-transcript-body {
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .rw-tr-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .rw-tr-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--rw-text-muted);
+      flex-shrink: 0;
+    }
+
+    .rw-tr-text {
+      color: var(--rw-text-secondary);
+    }
+
+    .rw-tr-line.latest .rw-tr-text {
+      color: var(--rw-text-primary);
+    }
+
+    .rw-tr-cursor {
+      display: inline-block;
+      width: 6px;
+      height: 12px;
+      margin-left: 4px;
+      vertical-align: -1px;
+      border-radius: 1px;
+      background: var(--rw-accent);
+      animation: rw-blink 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes rw-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    /* 3 Dark Theme Cards Strip */
+    .theme-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .theme-card {
+      background: rgba(18, 20, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-3px);
+      background: rgba(24, 27, 36, 0.95);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .theme-card[data-skin="vermilion"].active {
+      border-color: rgba(255, 85, 38, 0.6);
+      box-shadow: 0 10px 30px rgba(255, 85, 38, 0.18);
+    }
+
+    .theme-card[data-skin="emerald"].active {
+      border-color: rgba(16, 185, 129, 0.6);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.18);
+    }
+
+    .theme-card[data-skin="sapphire"].active {
+      border-color: rgba(59, 130, 246, 0.6);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.18);
+    }
+
+    /* Miniature Dark UI Thumbnail inside each Theme Card */
+    .mini-ui {
+      --m-accent: #ff5526;
+      --m-soft: rgba(255, 85, 38, 0.16);
+      --m-glow: rgba(255, 85, 38, 0.26);
+      --m-grad: linear-gradient(135deg, #ff5526, #ff7a33);
+
+      background: #0c0d10;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .theme-card[data-skin="emerald"] .mini-ui {
+      --m-accent: #10b981;
+      --m-soft: rgba(16, 185, 129, 0.16);
+      --m-glow: rgba(16, 185, 129, 0.24);
+      --m-grad: linear-gradient(135deg, #059669, #10b981);
+    }
+
+    .theme-card[data-skin="sapphire"] .mini-ui {
+      --m-accent: #3b82f6;
+      --m-soft: rgba(59, 130, 246, 0.16);
+      --m-glow: rgba(59, 130, 246, 0.26);
+      --m-grad: linear-gradient(135deg, #2563eb, #4f46e5);
+    }
+
+    .mini-ui-bar {
+      height: 16px;
+      background: #111216;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+    }
+
+    .mini-ui-brand {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--m-accent);
+      box-shadow: 0 0 6px var(--m-accent);
+    }
+
+    .mini-pill-line {
+      width: 24px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .mini-ui-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 32% 1fr;
+      position: relative;
+    }
+
+    .mini-ui-sb {
+      background: #121419;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mini-sb-row {
+      height: 11px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mini-sb-row.active {
+      background: var(--m-soft);
+      border: 1px solid var(--m-accent);
+    }
+
+    .mini-ui-stage {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(ellipse 75% 65% at 50% 0%, var(--m-glow), transparent 72%);
+    }
+
+    .mini-stage-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mini-art {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: #171a21;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 700;
+      color: var(--m-accent);
+    }
+
+    .mini-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .mini-line-lg {
+      width: 68%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .mini-line-sm {
+      width: 44%;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .mini-wave {
+      height: 22px;
+      border-radius: 5px;
+      background: #171a21;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+    }
+
+    .mini-wave span {
+      flex: 1;
+      border-radius: 99px;
+      background: var(--m-grad);
+    }
+
+    .mini-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-play-pill {
+      width: 34px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--m-grad);
+      box-shadow: 0 2px 8px var(--m-glow);
+    }
+
+    .mini-vol-pill {
+      width: 36px;
+      height: 8px;
+      border-radius: 999px;
+      background: #171a21;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .theme-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .theme-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .theme-swatch.vermilion { background: linear-gradient(135deg, #ff5526 0%, #ff7a33 100%); box-shadow: 0 4px 12px rgba(255, 85, 38, 0.35); }
+    .theme-swatch.emerald { background: linear-gradient(135deg, #059669 0%, #10b981 100%); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); }
+    .theme-swatch.sapphire { background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35); }
+
+    .theme-card-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .theme-card-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-active-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .theme-card[data-skin="vermilion"].active .theme-active-tag {
+      background: rgba(255, 85, 38, 0.18);
+      color: #ff8a65;
+    }
+
+    .theme-card[data-skin="emerald"].active .theme-active-tag {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .theme-card[data-skin="sapphire"].active .theme-active-tag {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+
     /* Presets Section */
     .section-title-wrap {
       text-align: center;
@@ -636,6 +1652,21 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 860px) {
+      .rw-body {
+        grid-template-columns: 1fr;
+      }
+      .rw-sidebar {
+        display: none;
+      }
+      .theme-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .rw-tb-pill {
+        display: none;
+      }
+    }
+
     @media (max-width: 640px) {
       .hero h1 {
         font-size: 2.2rem;
@@ -665,6 +1696,7 @@
         <span class="brand-title">reidio</span>
       </a>
       <div class="nav-links">
+        <a href="#showcase" data-i18n="nav_showcase">界面预览</a>
         <a href="#presets" data-i18n="nav_presets">预制电台</a>
         <a href="#guide" data-i18n="nav_guide">使用教程</a>
         
@@ -733,6 +1765,376 @@
         <div class="feature-pill" data-i18n="feat_pill3">🌍 数万全球高清流媒体电台</div>
         <div class="feature-pill" data-i18n="feat_pill4">⚡ 毫秒级快速导入与导出</div>
       </div>
+    </div>
+  </section>
+
+  <!-- UI Showcase Section (3 Dark Themes) -->
+  <section class="container showcase-section" id="showcase">
+    <div class="section-title-wrap">
+      <h2 data-i18n="sec_showcase_title">界面预览 · 三款暗色主题</h2>
+      <p data-i18n="sec_showcase_desc">专为长时间桌面收听打造的 Broadcast Studio 暗色工作台，点击下方主题卡片可实时切换预览</p>
+    </div>
+
+    <!-- Interactive Full Desktop Window Preview -->
+    <div class="showcase-stage-wrap">
+      <div class="reidio-window" id="reidioShowcaseWindow" data-skin="vermilion">
+        <!-- Custom Titlebar -->
+        <div class="rw-titlebar">
+          <div class="rw-tb-left">
+            <span class="rw-tb-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path>
+              </svg>
+            </span>
+            <span class="rw-tb-brand">reidio</span>
+            <span class="rw-tb-badge">STUDIO</span>
+          </div>
+
+          <div class="rw-tb-pill">
+            <span class="rw-tb-dot"></span>
+            <span id="rwTitleStation">BBC World Service</span>
+            <span>·</span>
+            <span id="rwTitleStatus">ON AIR</span>
+          </div>
+
+          <div class="rw-tb-right">
+            <div class="rw-tb-skin-dots" title="Switch Dark Theme">
+              <button type="button" class="rw-skin-dot vermilion active" data-skin-dot="vermilion" onclick="selectShowcaseSkin('vermilion')" aria-label="Broadcast Vermilion"></button>
+              <button type="button" class="rw-skin-dot emerald" data-skin-dot="emerald" onclick="selectShowcaseSkin('emerald')" aria-label="Studio Emerald"></button>
+              <button type="button" class="rw-skin-dot sapphire" data-skin-dot="sapphire" onclick="selectShowcaseSkin('sapphire')" aria-label="Sapphire Pro"></button>
+            </div>
+            <div class="rw-win-btns" aria-hidden="true">
+              <svg viewBox="0 0 10 10" width="9" height="9"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.2"/></svg>
+              <svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="1" width="8" height="8"/></svg>
+              <svg viewBox="0 0 10 10" width="9" height="9"><line x1="1" y1="1" x2="9" y2="9" stroke="currentColor" stroke-width="1.2"/><line x1="9" y1="1" x2="1" y2="9" stroke="currentColor" stroke-width="1.2"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workspace Body -->
+        <div class="rw-body">
+          <!-- Left Station Sidebar -->
+          <aside class="rw-sidebar">
+            <div class="rw-sb-header">
+              <div class="rw-sb-title-wrap">
+                <span class="rw-sb-title" data-i18n="ui_sidebar_title">电台列表</span>
+                <span class="rw-sb-count">35</span>
+              </div>
+              <span class="rw-sb-discover" data-i18n="ui_discover">发现在线电台</span>
+            </div>
+
+            <div class="rw-sb-search">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span data-i18n="ui_search_placeholder">搜索电台...</span>
+            </div>
+
+            <div class="rw-sb-chips">
+              <span class="rw-chip active" data-i18n="ui_chip_all">全部</span>
+              <span class="rw-chip">News</span>
+              <span class="rw-chip">Music</span>
+              <span class="rw-chip">Jazz</span>
+            </div>
+
+            <div class="rw-station-list" id="rwStationList">
+              <button type="button" class="rw-station-item active" onclick="selectShowcaseStation(0, this)">
+                <div class="rw-st-info">
+                  <div class="rw-st-name">BBC World Service</div>
+                  <div class="rw-st-sub">London · Global News &amp; Talk</div>
+                </div>
+                <div class="rw-st-right">
+                  <span class="rw-st-tag">News</span>
+                  <span class="rw-st-dot"></span>
+                </div>
+              </button>
+
+              <button type="button" class="rw-station-item" onclick="selectShowcaseStation(1, this)">
+                <div class="rw-st-info">
+                  <div class="rw-st-name">KEXP 90.3 FM</div>
+                  <div class="rw-st-sub">Seattle · Indie &amp; Alternative</div>
+                </div>
+                <div class="rw-st-right">
+                  <span class="rw-st-tag">Music</span>
+                  <span class="rw-st-dot"></span>
+                </div>
+              </button>
+
+              <button type="button" class="rw-station-item" onclick="selectShowcaseStation(2, this)">
+                <div class="rw-st-info">
+                  <div class="rw-st-name">NHK Radio 1</div>
+                  <div class="rw-st-sub">Tokyo · Live Broadcast</div>
+                </div>
+                <div class="rw-st-right">
+                  <span class="rw-st-tag">News</span>
+                  <span class="rw-st-dot"></span>
+                </div>
+              </button>
+
+              <button type="button" class="rw-station-item" onclick="selectShowcaseStation(3, this)">
+                <div class="rw-st-info">
+                  <div class="rw-st-name">Jazz24 Seattle</div>
+                  <div class="rw-st-sub">24/7 Classic &amp; Modern Jazz</div>
+                </div>
+                <div class="rw-st-right">
+                  <span class="rw-st-tag">Jazz</span>
+                  <span class="rw-st-dot"></span>
+                </div>
+              </button>
+
+              <button type="button" class="rw-station-item" onclick="selectShowcaseStation(4, this)">
+                <div class="rw-st-info">
+                  <div class="rw-st-name">CNR Voice of China</div>
+                  <div class="rw-st-sub">Beijing · 中央人民广播电台</div>
+                </div>
+                <div class="rw-st-right">
+                  <span class="rw-st-tag">News</span>
+                  <span class="rw-st-dot"></span>
+                </div>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Studio Stage + Transcript -->
+          <div class="rw-main">
+            <div class="rw-ambient-glow"></div>
+
+            <div class="rw-stage">
+              <div class="rw-stage-header">
+                <div class="rw-stage-identity">
+                  <div class="rw-artwork" id="rwArtwork">BW</div>
+                  <div>
+                    <div class="rw-stage-pills">
+                      <span class="rw-live-pill">
+                        <span class="rw-tb-dot"></span>
+                        <span id="rwLiveText" data-i18n="ui_playing">正在播放</span>
+                      </span>
+                      <span class="rw-meta-pill" id="rwCategoryPill">News</span>
+                      <span class="rw-meta-pill mono" id="rwFormatPill">HLS · 128k</span>
+                    </div>
+                    <div class="rw-station-title" id="rwStationName">BBC World Service</div>
+                    <div class="rw-station-desc" id="rwStationDesc">London · Global News &amp; Documentary Broadcast</div>
+                  </div>
+                </div>
+                <div class="rw-timer-box">
+                  <div class="rw-timer-label">ON AIR</div>
+                  <div class="rw-timer-value">00:18:42</div>
+                </div>
+              </div>
+
+              <!-- 32-Bar Spectrum Visualizer -->
+              <div class="rw-spectrum-card">
+                <div class="rw-wave" aria-hidden="true">
+                  <span class="rw-bar" style="--h:24%;--d:-0.1s"></span>
+                  <span class="rw-bar" style="--h:42%;--d:-0.4s"></span>
+                  <span class="rw-bar" style="--h:68%;--d:-0.7s"></span>
+                  <span class="rw-bar" style="--h:52%;--d:-0.2s"></span>
+                  <span class="rw-bar" style="--h:82%;--d:-0.9s"></span>
+                  <span class="rw-bar" style="--h:60%;--d:-0.5s"></span>
+                  <span class="rw-bar" style="--h:92%;--d:-0.3s"></span>
+                  <span class="rw-bar" style="--h:74%;--d:-1.1s"></span>
+                  <span class="rw-bar" style="--h:46%;--d:-0.6s"></span>
+                  <span class="rw-bar" style="--h:86%;--d:-0.15s"></span>
+                  <span class="rw-bar" style="--h:96%;--d:-0.8s"></span>
+                  <span class="rw-bar" style="--h:64%;--d:-0.45s"></span>
+                  <span class="rw-bar" style="--h:78%;--d:-1.0s"></span>
+                  <span class="rw-bar" style="--h:54%;--d:-0.25s"></span>
+                  <span class="rw-bar" style="--h:88%;--d:-0.65s"></span>
+                  <span class="rw-bar" style="--h:72%;--d:-0.35s"></span>
+                  <span class="rw-bar" style="--h:94%;--d:-0.95s"></span>
+                  <span class="rw-bar" style="--h:66%;--d:-0.55s"></span>
+                  <span class="rw-bar" style="--h:50%;--d:-0.12s"></span>
+                  <span class="rw-bar" style="--h:84%;--d:-0.75s"></span>
+                  <span class="rw-bar" style="--h:70%;--d:-0.42s"></span>
+                  <span class="rw-bar" style="--h:90%;--d:-0.88s"></span>
+                  <span class="rw-bar" style="--h:58%;--d:-0.28s"></span>
+                  <span class="rw-bar" style="--h:76%;--d:-0.62s"></span>
+                  <span class="rw-bar" style="--h:44%;--d:-1.05s"></span>
+                  <span class="rw-bar" style="--h:62%;--d:-0.32s"></span>
+                  <span class="rw-bar" style="--h:38%;--d:-0.72s"></span>
+                  <span class="rw-bar" style="--h:28%;--d:-0.18s"></span>
+                </div>
+              </div>
+
+              <!-- Transport Controls -->
+              <div class="rw-transport">
+                <div class="rw-transport-left">
+                  <button type="button" class="rw-play-btn" id="rwPlayBtn" onclick="toggleShowcasePlay()">
+                    <svg id="rwStopIcon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                    <svg id="rwPlayIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="display:none;"><polygon points="6,4 20,12 6,20"/></svg>
+                    <span id="rwPlayBtnText" data-i18n="ui_stop">停止</span>
+                  </button>
+                  <span class="rw-edit-btn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="rw-volume-pill">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <div class="rw-vol-track"><div class="rw-vol-fill"></div></div>
+                  <span>78%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Live Transcript Studio Drawer -->
+            <div class="rw-transcript">
+              <div class="rw-transcript-header">
+                <div class="rw-tr-tab">
+                  <span class="rw-tb-dot"></span>
+                  <span data-i18n="ui_transcript_tab">实时字幕</span>
+                </div>
+                <div class="rw-tr-tools">
+                  <span class="rw-tr-badge">GPU</span>
+                  <span class="rw-tr-chip">Whisper Base</span>
+                  <span class="rw-tr-chip" id="rwLangChip">EN</span>
+                </div>
+              </div>
+              <div class="rw-transcript-body" id="rwTranscriptBody">
+                <div class="rw-tr-line">
+                  <span class="rw-tr-time">09:41:12</span>
+                  <span class="rw-tr-text">Good morning, you are listening to BBC World Service live from London.</span>
+                </div>
+                <div class="rw-tr-line latest">
+                  <span class="rw-tr-time">09:41:19</span>
+                  <span class="rw-tr-text">Coming up next: global technology headlines and the latest market update.<span class="rw-tr-cursor"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Dark Themes Side-by-Side Comparison Cards -->
+    <div class="theme-cards-grid">
+      <!-- Theme 1: Vermilion Dark -->
+      <button type="button" class="theme-card active" data-skin="vermilion" onclick="selectShowcaseSkin('vermilion')">
+        <div class="mini-ui" aria-hidden="true">
+          <div class="mini-ui-bar">
+            <div class="mini-ui-brand"><span class="mini-dot"></span><span class="mini-pill-line"></span></div>
+            <span class="mini-pill-line" style="width:14px;opacity:0.5"></span>
+          </div>
+          <div class="mini-ui-body">
+            <div class="mini-ui-sb">
+              <div class="mini-sb-row active"></div>
+              <div class="mini-sb-row"></div>
+              <div class="mini-sb-row"></div>
+              <div class="mini-sb-row"></div>
+            </div>
+            <div class="mini-ui-stage">
+              <div class="mini-stage-top">
+                <div class="mini-art">BW</div>
+                <div class="mini-lines"><div class="mini-line-lg"></div><div class="mini-line-sm"></div></div>
+              </div>
+              <div class="mini-wave">
+                <span style="height:45%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:95%"></span>
+                <span style="height:65%"></span><span style="height:85%"></span><span style="height:50%"></span><span style="height:90%"></span>
+                <span style="height:70%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:40%"></span>
+              </div>
+              <div class="mini-controls"><div class="mini-play-pill"></div><div class="mini-vol-pill"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card-footer">
+          <div class="theme-card-meta">
+            <span class="theme-swatch vermilion"></span>
+            <div>
+              <div class="theme-card-name" data-i18n="theme_vermilion_name">广电朱红 · 暗色</div>
+              <div class="theme-card-sub">Broadcast Studio Dark</div>
+            </div>
+          </div>
+          <span class="theme-active-tag" data-i18n="theme_tag_active">当前预览</span>
+        </div>
+      </button>
+
+      <!-- Theme 2: Emerald Dark -->
+      <button type="button" class="theme-card" data-skin="emerald" onclick="selectShowcaseSkin('emerald')">
+        <div class="mini-ui" aria-hidden="true">
+          <div class="mini-ui-bar">
+            <div class="mini-ui-brand"><span class="mini-dot"></span><span class="mini-pill-line"></span></div>
+            <span class="mini-pill-line" style="width:14px;opacity:0.5"></span>
+          </div>
+          <div class="mini-ui-body">
+            <div class="mini-ui-sb">
+              <div class="mini-sb-row active"></div>
+              <div class="mini-sb-row"></div>
+              <div class="mini-sb-row"></div>
+              <div class="mini-sb-row"></div>
+            </div>
+            <div class="mini-ui-stage">
+              <div class="mini-stage-top">
+                <div class="mini-art">BW</div>
+                <div class="mini-lines"><div class="mini-line-lg"></div><div class="mini-line-sm"></div></div>
+              </div>
+              <div class="mini-wave">
+                <span style="height:55%"></span><span style="height:85%"></span><span style="height:45%"></span><span style="height:90%"></span>
+                <span style="height:75%"></span><span style="height:60%"></span><span style="height:95%"></span><span style="height:68%"></span>
+                <span style="height:82%"></span><span style="height:52%"></span><span style="height:70%"></span><span style="height:38%"></span>
+              </div>
+              <div class="mini-controls"><div class="mini-play-pill"></div><div class="mini-vol-pill"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card-footer">
+          <div class="theme-card-meta">
+            <span class="theme-swatch emerald"></span>
+            <div>
+              <div class="theme-card-name" data-i18n="theme_emerald_name">录音室翡翠 · 暗色</div>
+              <div class="theme-card-sub">Studio Emerald Dark</div>
+            </div>
+          </div>
+          <span class="theme-active-tag" data-i18n="theme_tag_preview">点击切换</span>
+        </div>
+      </button>
+
+      <!-- Theme 3: Sapphire Dark -->
+      <button type="button" class="theme-card" data-skin="sapphire" onclick="selectShowcaseSkin('sapphire')">
+        <div class="mini-ui" aria-hidden="true">
+          <div class="mini-ui-bar">
+            <div class="mini-ui-brand"><span class="mini-dot"></span><span class="mini-pill-line"></span></div>
+            <span class="mini-pill-line" style="width:14px;opacity:0.5"></span>
+          </div>
+          <div class="mini-ui-body">
+            <div class="mini-ui-sb">
+              <div class="mini-sb-row active"></div>
+              <div class="mini-sb-row"></div>
+              <div class="mini-sb-row"></div>
+              <div class="mini-sb-row"></div>
+            </div>
+            <div class="mini-ui-stage">
+              <div class="mini-stage-top">
+                <div class="mini-art">BW</div>
+                <div class="mini-lines"><div class="mini-line-lg"></div><div class="mini-line-sm"></div></div>
+              </div>
+              <div class="mini-wave">
+                <span style="height:40%"></span><span style="height:70%"></span><span style="height:92%"></span><span style="height:60%"></span>
+                <span style="height:84%"></span><span style="height:50%"></span><span style="height:78%"></span><span style="height:96%"></span>
+                <span style="height:64%"></span><span style="height:80%"></span><span style="height:52%"></span><span style="height:36%"></span>
+              </div>
+              <div class="mini-controls"><div class="mini-play-pill"></div><div class="mini-vol-pill"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card-footer">
+          <div class="theme-card-meta">
+            <span class="theme-swatch sapphire"></span>
+            <div>
+              <div class="theme-card-name" data-i18n="theme_sapphire_name">深海蓝 · 暗色</div>
+              <div class="theme-card-sub">Sapphire Pro Dark</div>
+            </div>
+          </div>
+          <span class="theme-active-tag" data-i18n="theme_tag_preview">点击切换</span>
+        </div>
+      </button>
     </div>
   </section>
 
@@ -963,6 +2365,7 @@
       'zh-CN': {
         page_title: "reidio - 极简网络电台播放器与电台配置预设",
         page_desc: "reidio 是一款极简高颜值的桌面网络电台播放器，内置 AI 实时字幕转录。在此免费下载各国各语种预制电台配置文件。",
+        nav_showcase: "界面预览",
         nav_presets: "预制电台",
         nav_guide: "使用教程",
         hero_badge: "✨ 极简高颜值桌面广播电台播放器",
@@ -982,6 +2385,22 @@
         feat_pill4: "⚡ 毫秒级快速导入与导出",
         stat_prefix: "reidio 累计已被启动 ",
         stat_suffix: " 次",
+        sec_showcase_title: "界面预览 · 三款暗色主题",
+        sec_showcase_desc: "专为长时间桌面收听打造的 Broadcast Studio 暗色工作台，点击下方主题卡片可实时切换预览",
+        ui_sidebar_title: "电台列表",
+        ui_discover: "发现在线电台",
+        ui_search_placeholder: "搜索电台...",
+        ui_chip_all: "全部",
+        ui_playing: "正在播放",
+        ui_paused: "已暂停",
+        ui_play: "播放",
+        ui_stop: "停止",
+        ui_transcript_tab: "实时字幕",
+        theme_vermilion_name: "广电朱红 · 暗色",
+        theme_emerald_name: "录音室翡翠 · 暗色",
+        theme_sapphire_name: "深海蓝 · 暗色",
+        theme_tag_active: "当前预览",
+        theme_tag_preview: "点击切换",
         sec_presets_title: "精选电台配置文件",
         sec_presets_desc: "点击即可直接下载 JSON 配置文件，支持导入至 reidio 客户端",
         tab_all: "全部配置",
@@ -1036,6 +2455,7 @@
         dl_mac_sub: "Apple Silicon & Intel · Reserved",
         dl_meta_note: "Free to use · Bundled offline Whisper AI models for instant live subtitles",
         dl_all_releases: "All Releases",
+        nav_showcase: "Interface",
         nav_presets: "Presets",
         nav_guide: "Tutorial",
         hero_badge: "✨ Minimalist & Elegant Desktop Radio Player",
@@ -1047,6 +2467,22 @@
         feat_pill4: "⚡ Instant Preset Import & Export",
         stat_prefix: "reidio launched ",
         stat_suffix: " times worldwide",
+        sec_showcase_title: "Interface Preview · 3 Dark Themes",
+        sec_showcase_desc: "A Broadcast Studio dark workspace crafted for immersive desktop listening — click any theme below to preview live",
+        ui_sidebar_title: "Stations",
+        ui_discover: "Discover Online",
+        ui_search_placeholder: "Search stations...",
+        ui_chip_all: "All",
+        ui_playing: "LIVE",
+        ui_paused: "STANDBY",
+        ui_play: "Play",
+        ui_stop: "Stop",
+        ui_transcript_tab: "Live Subtitles",
+        theme_vermilion_name: "Broadcast Vermilion · Dark",
+        theme_emerald_name: "Studio Emerald · Dark",
+        theme_sapphire_name: "Sapphire Pro · Dark",
+        theme_tag_active: "Active",
+        theme_tag_preview: "Preview",
         sec_presets_title: "Curated Station Presets",
         sec_presets_desc: "Click to download JSON station configs, ready to import into your reidio client",
         tab_all: "All Presets",
@@ -1101,6 +2537,7 @@
         dl_mac_sub: "Apple Silicon & Intel · 準備中",
         dl_meta_note: "無料 · オフラインWhisper AIモデル内蔵、すぐにリアルタイム字幕が使えます",
         dl_all_releases: "すべてのリリースを見る",
+        nav_showcase: "UIプレビュー",
         nav_presets: "プリセット",
         nav_guide: "使い方",
         hero_badge: "✨ ミニマルで美しいデスクトップラジオ",
@@ -1112,6 +2549,22 @@
         feat_pill4: "⚡ ワンクリックでインポート・エクスポート",
         stat_prefix: "reidio 累計起動回数：",
         stat_suffix: " 回",
+        sec_showcase_title: "インターフェース · 3つのダークテーマ",
+        sec_showcase_desc: "長時間のデスクトップ聴取向けに設計された Broadcast Studio ダークUI。下のカードをクリックして切替プレビューできます",
+        ui_sidebar_title: "ラジオ局一覧",
+        ui_discover: "オンライン検索",
+        ui_search_placeholder: "ラジオ局を検索...",
+        ui_chip_all: "すべて",
+        ui_playing: "再生中",
+        ui_paused: "一時停止",
+        ui_play: "再生",
+        ui_stop: "停止",
+        ui_transcript_tab: "リアルタイム字幕",
+        theme_vermilion_name: "ブロードキャスト朱紅 · ダーク",
+        theme_emerald_name: "スタジオ翡翠 · ダーク",
+        theme_sapphire_name: "サファイアブルー · ダーク",
+        theme_tag_active: "表示中",
+        theme_tag_preview: "切替",
         sec_presets_title: "厳選ラジオプリセット",
         sec_presets_desc: "クリックしてJSON設定ファイルをダウンロードし、reidioにインポートできます",
         tab_all: "すべて",
@@ -1183,6 +2636,141 @@
           }
         }
       });
+
+      updateShowcaseLabels();
+    }
+
+    // UI Showcase (3 Dark Themes + Interactive Demo)
+    const SHOWCASE_STATIONS = [
+      {
+        monogram: 'BW',
+        name: 'BBC World Service',
+        desc: 'London · Global News & Documentary Broadcast',
+        category: 'News',
+        format: 'HLS · 128k',
+        lang: 'EN',
+        lines: [
+          ['09:41:12', 'Good morning, you are listening to BBC World Service live from London.'],
+          ['09:41:19', 'Coming up next: global technology headlines and the latest market update.']
+        ]
+      },
+      {
+        monogram: 'KX',
+        name: 'KEXP 90.3 FM',
+        desc: 'Seattle · Where the Music Matters',
+        category: 'Music',
+        format: 'AAC · 192k',
+        lang: 'EN',
+        lines: [
+          ['09:42:05', 'You just heard a live session recorded right here in our Seattle studio.'],
+          ['09:42:14', 'Up next, new independent releases from around the world on KEXP.']
+        ]
+      },
+      {
+        monogram: 'NR',
+        name: 'NHK Radio 1',
+        desc: 'Tokyo · NHKラジオ第1放送',
+        category: 'News',
+        format: 'HLS · 128k',
+        lang: 'JA',
+        lines: [
+          ['09:43:01', 'おはようございます。東京から最新のニュースと天気予報をお伝えします。'],
+          ['09:43:09', '続いて、国内外の経済トピックと交通情報をお送りします。']
+        ]
+      },
+      {
+        monogram: 'J2',
+        name: 'Jazz24 Seattle',
+        desc: '24/7 Classic & Contemporary Jazz',
+        category: 'Jazz',
+        format: 'MP3 · 128k',
+        lang: 'EN',
+        lines: [
+          ['09:44:18', 'Now playing: Miles Davis Quartet — Blue in Green (Remastered).'],
+          ['09:44:27', 'Stay tuned for another hour of commercial-free jazz on Jazz24.']
+        ]
+      },
+      {
+        monogram: 'CN',
+        name: 'CNR Voice of China',
+        desc: 'Beijing · 中央人民广播电台 中国之声',
+        category: 'News',
+        format: 'HLS · 128k',
+        lang: 'ZH',
+        lines: [
+          ['09:45:02', '各位听众早上好，欢迎收听中央人民广播电台中国之声新闻纵横。'],
+          ['09:45:11', '下面为您播报今日国内外重点新闻与科技前沿动态。']
+        ]
+      }
+    ];
+
+    let showcaseSkin = 'vermilion';
+    let showcasePlaying = true;
+
+    function updateShowcaseLabels() {
+      const dict = I18N[currentLang] || I18N['zh-CN'];
+      document.querySelectorAll('.theme-card').forEach(card => {
+        const tag = card.querySelector('.theme-active-tag');
+        if (!tag) return;
+        const isActive = card.dataset.skin === showcaseSkin;
+        tag.textContent = isActive ? dict.theme_tag_active : dict.theme_tag_preview;
+      });
+      const liveText = document.getElementById('rwLiveText');
+      const playBtnText = document.getElementById('rwPlayBtnText');
+      if (liveText) liveText.textContent = showcasePlaying ? dict.ui_playing : dict.ui_paused;
+      if (playBtnText) playBtnText.textContent = showcasePlaying ? dict.ui_stop : dict.ui_play;
+    }
+
+    function selectShowcaseSkin(skin) {
+      showcaseSkin = skin;
+      const win = document.getElementById('reidioShowcaseWindow');
+      if (win) win.setAttribute('data-skin', skin);
+
+      document.querySelectorAll('.theme-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.skin === skin);
+      });
+      document.querySelectorAll('[data-skin-dot]').forEach(dot => {
+        dot.classList.toggle('active', dot.getAttribute('data-skin-dot') === skin);
+      });
+      updateShowcaseLabels();
+    }
+
+    function selectShowcaseStation(index, btn) {
+      const st = SHOWCASE_STATIONS[index];
+      if (!st) return;
+      document.querySelectorAll('#rwStationList .rw-station-item').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.getElementById('rwArtwork').textContent = st.monogram;
+      document.getElementById('rwStationName').textContent = st.name;
+      document.getElementById('rwStationDesc').textContent = st.desc;
+      document.getElementById('rwCategoryPill').textContent = st.category;
+      document.getElementById('rwFormatPill').textContent = st.format;
+      document.getElementById('rwTitleStation').textContent = st.name;
+      document.getElementById('rwLangChip').textContent = st.lang;
+
+      const body = document.getElementById('rwTranscriptBody');
+      if (body) {
+        body.innerHTML = st.lines.map((line, i) => `
+          <div class="rw-tr-line${i === st.lines.length - 1 ? ' latest' : ''}">
+            <span class="rw-tr-time">${escapeHtml(line[0])}</span>
+            <span class="rw-tr-text">${escapeHtml(line[1])}${i === st.lines.length - 1 ? '<span class="rw-tr-cursor"></span>' : ''}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleShowcasePlay() {
+      showcasePlaying = !showcasePlaying;
+      const win = document.getElementById('reidioShowcaseWindow');
+      const stopIcon = document.getElementById('rwStopIcon');
+      const playIcon = document.getElementById('rwPlayIcon');
+      const statusEl = document.getElementById('rwTitleStatus');
+      if (win) win.classList.toggle('is-paused', !showcasePlaying);
+      if (stopIcon) stopIcon.style.display = showcasePlaying ? '' : 'none';
+      if (playIcon) playIcon.style.display = showcasePlaying ? 'none' : '';
+      if (statusEl) statusEl.textContent = showcasePlaying ? 'ON AIR' : 'STANDBY';
+      updateShowcaseLabels();
     }
 
     // Auto detect language on load
